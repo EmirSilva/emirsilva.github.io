@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Tap Soccer</title>
+<meta name="description" content="Un toque, un gol. Juego de fútbol para Android con 10 mundos, jefes y 150 artículos para coleccionar.">
+<link rel="icon" href="img/icono.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="barra">
+<a class="marca" href="index.html"><img src="img/icono.png" alt="" width="36" height="36">One Tap Soccer</a>
+<nav><a href="privacidad.html">Privacidad</a><a href="index.html#contacto">Contacto</a></nav>
+</header>
+<main>
+<section class="inicio">
+<h1>Un toque.<br>Un gol.</h1>
+<p>Detén la barra en el momento justo y mándala a guardar. Pruébalo aquí mismo:</p>
+<button id="tiro" class="medidor" aria-describedby="resultado"><span class="verde"><span class="franja"></span></span><span class="indicador"></span><span class="oculto">Tirar</span></button>
+<p id="resultado" class="resultado" role="status">Toca la barra para tirar</p>
+<p class="pronto">Próximamente en Google Play</p>
+</section>
+
+<section>
+<h2>10 mundos, cada uno con su regla</h2>
+<p>Cuando creas que ya lo dominas, el siguiente te obliga a jugar distinto.</p>
+<ul class="mundos">
+<li style="--c:#fff"><strong>Clásico</strong>Solo tú, la barra y el arquero.</li>
+<li style="--c:#99e6ff"><strong>Hielo</strong>El indicador resbala al frenar.</li>
+<li style="--c:#66bfff"><strong>Agua</strong>Rápido de ida, lento de vuelta.</li>
+<li style="--c:#b3ffcc"><strong>Viento</strong>Las ráfagas empujan la zona.</li>
+<li style="--c:#ff994d"><strong>Fuego</strong>La zona se quema y se achica.</li>
+<li style="--c:#ffe680"><strong>Noche</strong>La zona se apaga por momentos.</li>
+<li style="--c:#ff8ce6"><strong>Portal</strong>El indicador sale por el otro lado.</li>
+<li style="--c:#cca6ff"><strong>Espejo</strong>Hay una zona falsa.</li>
+<li style="--c:#a6bfff"><strong>Universo</strong>La barra gira en el espacio.</li>
+<li style="--c:#ff7373"><strong>Caos</strong>Cada tiro trae una regla distinta.</li>
+</ul>
+</section>
+
+<section>
+<h2>Así se ve</h2>
+<div class="capturas" tabindex="0" role="region" aria-label="Capturas del juego">
+<img src="img/nivel8.jpg" alt="Un gol en el mundo Hielo" width="1120" height="630" loading="lazy">
+<img src="img/nivel32.jpg" alt="El mundo Fuego, con llamas al borde de la cancha" width="1120" height="630" loading="lazy">
+<img src="img/nivel53.jpg" alt="El mundo Portal, con un portal a cada lado" width="1120" height="630" loading="lazy">
+<img src="img/nivel73.jpg" alt="El mundo Universo, con planetas de fondo" width="1120" height="630" loading="lazy">
+<img src="img/cartas.jpg" alt="Tres cartas para elegir antes del siguiente nivel" width="1120" height="630" loading="lazy">
+<img src="img/tienda.jpg" alt="La tienda, en la sección de balones" width="1120" height="630" loading="lazy">
+</div>
+</section>
+
+<section class="mas">
+<div><h3>Jefes</h3><p>Cada 5 niveles te espera un arquero especial.</p></div>
+<div><h3>Cartas</h3><p>Entre niveles eliges una ventaja que siempre trae un riesgo.</p></div>
+<div><h3>150 artículos</h3><p>Balones, estadios, efectos, arqueros y barras. Todos se consiguen jugando.</p></div>
+<div><h3>Sin internet</h3><p>Juegas una partida corta en cualquier lugar.</p></div>
+</section>
+
+<section id="contacto">
+<h2>Contacto</h2>
+<p>¿Tienes una idea, encontraste un error o necesitas ayuda con una compra? Escribe a <a href="mailto:emirjr08@gmail.com?subject=One%20Tap%20Soccer">emirjr08@gmail.com</a>.</p>
+</section>
+<script>
+(function () {
+	var boton = document.getElementById("tiro"), marca = boton.querySelector(".indicador"), texto = document.getElementById("resultado");
+	var inicio = performance.now(), parado = false, pos = 0;
+	var lento = matchMedia("(prefers-reduced-motion: reduce)").matches ? 2.2 : 1;
+	function mover(ahora) {
+		if (!parado) {
+			var t = ((ahora - inicio) / (1300 * lento)) % 2;
+			pos = t < 1 ? t : 2 - t;
+			marca.style.left = pos * 100 + "%";
+		}
+		requestAnimationFrame(mover);
+	}
+	requestAnimationFrame(mover);
+	boton.addEventListener("click", function () {
+		if (parado) return;
+		parado = true;
+		var d = Math.abs(pos - 0.5);
+		texto.textContent = d < 0.03 ? "¡Perfecto!" : d < 0.12 ? "¡Gol!" : "¡Fallo! Otra vez";
+		texto.className = "resultado " + (d < 0.12 ? "gol" : "fallo");
+		setTimeout(function () { parado = false; inicio = performance.now(); }, 900);
+	});
+})();
+</script>
+</main>
+<footer><p>© 2026 One Tap Soccer</p><nav><a href="privacidad.html">Política de privacidad</a><a href="licencias.html">Licencias</a></nav></footer>
+</body>
+</html>
